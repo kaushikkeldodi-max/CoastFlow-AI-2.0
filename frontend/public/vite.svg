@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="cfBg" cx="32" cy="18" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13335F" />
+      <stop offset="65%" stop-color="#091B36" />
+      <stop offset="100%" stop-color="#040B18" />
+    </radialGradient>
+    <linearGradient id="cfRim" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="cfProw" x1="32" y1="14" x2="45" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="cfWave" x1="10" y1="42" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="16" fill="url(#cfBg)" stroke="url(#cfRim)" stroke-width="2.4" />
+  <circle cx="32" cy="30" r="20" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 4" opacity="0.35" />
+  <path d="M15 24 A19 19 0 0 1 49 24" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+  <circle cx="32" cy="13.5" r="2.2" fill="#22d3ee" />
+  <path d="M32 16.5 L44.5 34.5 L32 39.2 L19.5 34.5 Z" fill="#f1f5f9" />
+  <path d="M32 16.5 L44.5 34.5 L32 39.2 Z" fill="url(#cfProw)" />
+  <path d="M27.2 25.5 H36.8 L38.2 29.2 H25.8 Z" fill="#071326" />
+  <path d="M11 43.2 C18.5 38.8, 25.5 46.2, 32 42 C38.5 37.8, 45.5 45.2, 53 40.8" stroke="url(#cfWave)" stroke-width="3" stroke-linecap="round" />
+  <path d="M15.5 50.2 C21.5 47, 27 52, 32 49 C37 46, 42.5 51, 48.5 47.8" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" opacity="0.72" />
+</svg>

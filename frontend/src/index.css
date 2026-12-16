@@ -1,0 +1,376 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  *:focus-visible {
+    outline: 1.5px solid #00e5c7;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Elevation Level 1: #131920 elevated card with subtle 1px gradient edge */
+  .maritime-card {
+    @apply rounded-xl shadow-sm backdrop-blur-md transition-all duration-150 ease-out dark:shadow-elevation-1;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+
+  html.dark .maritime-card {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(180deg, rgba(19, 25, 32, 0.96) 0%, rgba(13, 17, 23, 0.98) 100%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.08) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  /* Active / Live Data Card Glow (only for real-time updating cards) */
+  html.dark .maritime-card-live {
+    box-shadow:
+      0 0 26px -8px rgba(0, 229, 199, 0.22),
+      0 4px 16px -4px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(0, 229, 199, 0.14);
+    background-image:
+      linear-gradient(180deg, rgba(19, 25, 32, 0.97) 0%, rgba(13, 17, 23, 0.99) 100%),
+      linear-gradient(135deg, rgba(0, 229, 199, 0.28) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(0, 229, 199, 0.16) 100%);
+  }
+
+  /* Elevation Level 2: Hover depth #1a212b */
+  .maritime-card-hover {
+    @apply hover:-translate-y-0.5 hover:shadow-md dark:hover:shadow-elevation-2;
+  }
+
+  html.dark .maritime-card-hover:hover {
+    background-image:
+      linear-gradient(180deg, rgba(26, 33, 43, 0.98) 0%, rgba(19, 25, 32, 0.99) 100%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 229, 199, 0.2) 100%);
+  }
+
+  /* Elevation Level 3: Floating drawers, popovers, command palettes */
+  .maritime-glass {
+    @apply rounded-xl shadow-2xl backdrop-blur-xl transition-all duration-150 ease-out dark:shadow-elevation-3;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background-color: rgba(255, 255, 255, 0.94);
+  }
+
+  html.dark .maritime-glass {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(180deg, rgba(19, 25, 32, 0.94) 0%, rgba(13, 17, 23, 0.96) 100%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.09) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .maritime-input {
+    @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus:border-[#00e5c7] focus:outline-none focus:ring-2 focus:ring-[#00e5c7]/20 dark:border-[#242e3d] dark:bg-[#07090d] dark:text-[#eef2f7] dark:placeholder:text-[#5a6578] dark:focus:border-[#00e5c7] dark:focus:ring-[#00e5c7]/20;
+  }
+
+  /* Command-center uppercase muted micro-label */
+  .cmd-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-[#7a8699];
+  }
+
+  /* Architectural coordinate grid + subtle ambient mesh background */
+  .cmd-grid-mesh {
+    background-image:
+      radial-gradient(ellipse 70% 50% at 15% 10%, rgba(0, 229, 199, 0.035), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 85% 85%, rgba(35, 59, 89, 0.09), transparent 70%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    animation: cmd-mesh-drift 48s ease-in-out infinite alternate;
+  }
+
+  html:not(.dark) .cmd-grid-mesh {
+    background-image:
+      radial-gradient(ellipse 65% 45% at 20% 10%, rgba(0, 180, 160, 0.045), transparent 65%),
+      linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+  }
+
+  /* Subtle dark-mode surface noise/grain film */
+  .cmd-noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    opacity: 0.032;
+    mix-blend-mode: overlay;
+  }
+
+  /* Moving specular shimmer sweep for skeletons and empty frames */
+  .cmd-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cmd-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.045) 48%,
+      rgba(0, 229, 199, 0.04) 52%,
+      transparent 100%
+    );
+    animation: shimmer-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+
+  html:not(.dark) .cmd-shimmer::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 100%
+    );
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-telemetry {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .telemetry-value {
+    @apply font-telemetry text-[11px] font-medium text-teal-700 dark:text-[#7ef2df]/90;
+  }
+}
+
+@keyframes cmd-mesh-drift {
+  0% {
+    background-position: 0% 0%, 100% 100%, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 4% 3%, 96% 97%, 22px 22px, 22px 22px;
+  }
+}
+
+@keyframes shimmer-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes live-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.42;
+  }
+}
+
+@keyframes live-ring-expand {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+@keyframes vessel-radar-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.72;
+  }
+  75% {
+    transform: scale(1.65);
+    opacity: 0.08;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.live-dot {
+  animation: live-dot-pulse 1.8s ease-in-out infinite;
+}
+
+.live-ring {
+  animation: live-ring-expand 2.1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.vessel-radar-pulse {
+  position: relative;
+}
+
+.vessel-radar-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(0, 229, 199, 0.55);
+  box-shadow: 0 0 8px rgba(0, 229, 199, 0.25);
+  pointer-events: none;
+  animation: vessel-radar-ring 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 46s linear infinite;
+}
+
+.ticker-container:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(122, 134, 153, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 199, 0.45);
+}
+
+/* Leaflet map command-center overrides */
+.leaflet-container {
+  background-color: #07090d !important;
+  font-family: inherit !important;
+}
+
+.dark-map-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(94%) saturate(75%);
+}
+
+html:not(.dark) .dark-map-tiles {
+  filter: none;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: rgba(13, 17, 23, 0.96) !important;
+  color: #eef2f7 !important;
+  border: 1px solid #242e3d;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 32px -8px rgba(0, 0, 0, 0.85) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 245px;
+}
+
+.leaflet-popup-close-button {
+  color: #7a8699 !important;
+  top: 8px !important;
+  right: 8px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #eef2f7 !important;
+}
+
+.custom-vessel-icon,
+.custom-port-icon,
+.custom-warehouse-icon,
+.custom-truck-icon,
+.coastflow-route-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(7, 9, 13, 0.85) !important;
+  color: #7a8699 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #b4becb !important;
+}
+
+.leaflet-bar a {
+  background-color: rgba(13, 17, 23, 0.94) !important;
+  color: #b4becb !important;
+  border-color: #242e3d !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.leaflet-bar a:hover {
+  background-color: #1a212b !important;
+  color: #00e5c7 !important;
+}
+
+.coastflow-tooltip.leaflet-tooltip {
+  background-color: rgba(13, 17, 23, 0.96) !important;
+  color: #eef2f7 !important;
+  border: 1px solid #242e3d !important;
+  border-radius: 0.5rem !important;
+  padding: 4px 9px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(8px);
+}
+
+.coastflow-tooltip.leaflet-tooltip-top::before {
+  border-top-color: rgba(13, 17, 23, 0.96) !important;
+}
