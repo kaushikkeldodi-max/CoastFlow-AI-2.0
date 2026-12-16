@@ -24,6 +24,7 @@ import { ShipHullModel, SkyAndOcean, resolveVesselHullProfile } from './ship3d/s
 import Button from './ui/Button'
 import Tooltip from './ui/Tooltip'
 import { EmptyState } from './StateFeedback'
+import { getApiUrl } from '../lib/api'
 
 const CONTAINER_TYPE_META = {
   standard: {
@@ -541,7 +542,7 @@ export default function ShipCargoViewer({ vessel, onClose }) {
       try {
         const encodedKey = encodeURIComponent(vesselKey)
         // Fetch cargo-summary first so any server-side slot reconciliation completes before loading layout
-        const summaryResponse = await fetch(`/api/vessels/${encodedKey}/cargo-summary`)
+        const summaryResponse = await fetch(getApiUrl(`/api/vessels/${encodedKey}/cargo-summary`))
         const summaryRaw = await summaryResponse.text()
         let summaryPayload = null
         try {
@@ -553,7 +554,7 @@ export default function ShipCargoViewer({ vessel, onClose }) {
           throw new Error(summaryPayload?.detail || `Cargo summary unavailable (HTTP ${summaryResponse.status})`)
         }
 
-        const layoutResponse = await fetch(`/api/vessels/${encodedKey}/cargo-layout`)
+        const layoutResponse = await fetch(getApiUrl(`/api/vessels/${encodedKey}/cargo-layout`))
         const layoutRaw = await layoutResponse.text()
         let layoutPayload = null
         try {
@@ -631,7 +632,7 @@ export default function ShipCargoViewer({ vessel, onClose }) {
     try {
       const encodedKey = encodeURIComponent(vesselKey)
       const response = await fetch(
-        `/api/vessels/${encodedKey}/cargo-layout/slots/${encodeURIComponent(slot.id)}`,
+        getApiUrl(`/api/vessels/${encodedKey}/cargo-layout/slots/${encodeURIComponent(slot.id)}`),
         {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
@@ -646,7 +647,7 @@ export default function ShipCargoViewer({ vessel, onClose }) {
         throw new Error(payload?.detail || `Failed to update slot (HTTP ${response.status})`)
       }
       setLayout(payload)
-      const summaryResponse = await fetch(`/api/vessels/${encodedKey}/cargo-summary`)
+      const summaryResponse = await fetch(getApiUrl(`/api/vessels/${encodedKey}/cargo-summary`))
       if (summaryResponse.ok) {
         const nextSummary = await summaryResponse.json()
         setCargoSummary(nextSummary)
@@ -741,11 +742,10 @@ export default function ShipCargoViewer({ vessel, onClose }) {
                 </span>
                 {cargoSummary?.verification && (
                   <span
-                    className={`font-telemetry inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-semibold ${
-                      cargoSummary.verification.is_consistent
-                        ? 'border-[#00e5c7]/30 bg-[#00e5c7]/10 text-[#00e5c7]'
-                        : 'border-[#ff4d4d]/40 bg-[#ff4d4d]/10 text-[#ff7a7a]'
-                    }`}
+                    className={`font-telemetry inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-semibold ${cargoSummary.verification.is_consistent
+                      ? 'border-[#00e5c7]/30 bg-[#00e5c7]/10 text-[#00e5c7]'
+                      : 'border-[#ff4d4d]/40 bg-[#ff4d4d]/10 text-[#ff7a7a]'
+                      }`}
                   >
                     <CheckCircle2 className="h-3 w-3" />
                     {cargoSummary.verification.is_consistent
@@ -780,11 +780,10 @@ export default function ShipCargoViewer({ vessel, onClose }) {
               <button
                 type="button"
                 onClick={() => setAutoRotateEnabled((prev) => !prev)}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] ${
-                  autoRotateEnabled
-                    ? 'border-[#00e5c7]/40 bg-[#00e5c7]/12 text-[#00e5c7]'
-                    : 'border-white/[0.09] bg-[#131920] text-[#7a8699] hover:text-[#eef2f7]'
-                }`}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] ${autoRotateEnabled
+                  ? 'border-[#00e5c7]/40 bg-[#00e5c7]/12 text-[#00e5c7]'
+                  : 'border-white/[0.09] bg-[#131920] text-[#7a8699] hover:text-[#eef2f7]'
+                  }`}
               >
                 {autoRotateEnabled ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                 <span className="hidden sm:inline">Orbit</span>
@@ -968,9 +967,8 @@ export default function ShipCargoViewer({ vessel, onClose }) {
                     </span>
                     {cargoSummary?.verification && (
                       <span
-                        className={`font-telemetry text-[10px] font-semibold ${
-                          cargoSummary.verification.is_consistent ? 'text-[#00e5c7]' : 'text-[#ff4d4d]'
-                        }`}
+                        className={`font-telemetry text-[10px] font-semibold ${cargoSummary.verification.is_consistent ? 'text-[#00e5c7]' : 'text-[#ff4d4d]'
+                          }`}
                       >
                         {cargoSummary.verification.is_consistent ? 'Input Verified' : 'Mismatch'}
                       </span>
@@ -1028,11 +1026,10 @@ export default function ShipCargoViewer({ vessel, onClose }) {
                     </h3>
                   </div>
                   <span
-                    className={`font-telemetry rounded border px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
-                      selectedSlot.status === 'loaded'
-                        ? 'border-[#00e5c7]/35 bg-[#00e5c7]/10 text-[#00e5c7]'
-                        : 'border-white/[0.1] bg-[#131920] text-[#7a8699]'
-                    }`}
+                    className={`font-telemetry rounded border px-2.5 py-0.5 text-[10px] font-semibold uppercase ${selectedSlot.status === 'loaded'
+                      ? 'border-[#00e5c7]/35 bg-[#00e5c7]/10 text-[#00e5c7]'
+                      : 'border-white/[0.1] bg-[#131920] text-[#7a8699]'
+                      }`}
                   >
                     {selectedSlot.status}
                   </span>
@@ -1062,9 +1059,9 @@ export default function ShipCargoViewer({ vessel, onClose }) {
                         <span className="font-telemetry text-right text-[11px] text-[#eef2f7]">
                           {selectedSlot.loaded_at
                             ? new Date(selectedSlot.loaded_at).toLocaleString([], {
-                                dateStyle: 'short',
-                                timeStyle: 'short',
-                              })
+                              dateStyle: 'short',
+                              timeStyle: 'short',
+                            })
                             : 'N/A'}
                         </span>
                       </div>
